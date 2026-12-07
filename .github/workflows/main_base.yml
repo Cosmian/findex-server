@@ -4,9 +4,6 @@ name: CI checks
 on:
   workflow_call:
     inputs:
-      toolchain:
-        required: true
-        type: string
       debug_or_release:
         required: true
         type: string
@@ -17,36 +14,25 @@ on:
 jobs:
   cargo-clippy:
     uses: Cosmian/reusable_workflows/.github/workflows/clippy.yml@develop
-    with:
-      toolchain: ${{ inputs.toolchain }}
 
   cargo-deny:
     uses: Cosmian/reusable_workflows/.github/workflows/cargo-audit.yml@develop
-    with:
-      toolchain: ${{ inputs.toolchain }}
 
   cargo-machete:
     uses: Cosmian/reusable_workflows/.github/workflows/cargo-machete.yml@develop
-    with:
-      toolchain: ${{ inputs.toolchain }}
 
   # ml-kem-0.2.1 does not build on toolchain 1.91.0 and cargo-semver v0.44.0.
   # cargo-semver:
   #   uses: Cosmian/reusable_workflows/.github/workflows/cargo-semver.yml@develop
-  #   with:
-  #     toolchain: ${{ inputs.toolchain }}
 
   build-tests:
     uses: Cosmian/reusable_workflows/.github/workflows/build_all.yml@develop
     secrets: inherit
     with:
-      toolchain: ${{ inputs.toolchain }}
       debug_or_release: ${{ inputs.debug_or_release }}
 
   cargo-publish:
     uses: Cosmian/reusable_workflows/.github/workflows/cargo-publish-workspace.yml@develop
-    with:
-      toolchain: ${{ inputs.toolchain }}
     secrets:
       token: ${{ secrets.CRATES_IO }}
 

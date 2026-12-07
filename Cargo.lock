@@ -1097,7 +1097,7 @@ dependencies = [
 
 [[package]]
 name = "cosmian_findex_cli"
-version = "0.4.14"
+version = "0.4.15"
 dependencies = [
  "assert_cmd",
  "base64 0.22.1",
@@ -1126,7 +1126,7 @@ dependencies = [
 
 [[package]]
 name = "cosmian_findex_client"
-version = "0.4.14"
+version = "0.4.15"
 dependencies = [
  "base64 0.22.1",
  "cosmian_findex",
@@ -1151,7 +1151,7 @@ dependencies = [
 
 [[package]]
 name = "cosmian_findex_server"
-version = "0.4.14"
+version = "0.4.15"
 dependencies = [
  "actix-cors",
  "actix-identity",
@@ -1187,7 +1187,7 @@ dependencies = [
 
 [[package]]
 name = "cosmian_findex_structs"
-version = "0.4.14"
+version = "0.4.15"
 dependencies = [
  "base64 0.22.1",
  "cosmian_crypto_core",
@@ -4922,7 +4922,7 @@ checksum = "8f50febec83f5ee1df3015341d8bd429f2d1cc62bcba7ea2076759d315084683"
 
 [[package]]
 name = "test_findex_server"
-version = "0.4.14"
+version = "0.4.15"
 dependencies = [
  "actix-server",
  "cosmian_findex_client",
