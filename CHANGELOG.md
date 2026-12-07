@@ -17,6 +17,9 @@ All notable changes to this project will be documented in this file.
 ### ⚙️ Miscellaneous Tasks
 
 - CI: drop the `toolchain` input removed from the reusable workflows (toolchain now read from `rust-toolchain.toml`)
+- Bump Rust toolchain from 1.91.0 to 1.95.0 (required by cargo-deny and kmip-derive 5.30)
+- Update h2 to 0.4.16 and ignore RUSTSEC-2026-0258 (h2 0.3 via actix-http)
+- Docker: drop unused wget install that broke the image build
 
 ## [0.4.14] - 2026-02-16
 
