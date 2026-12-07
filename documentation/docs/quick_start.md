@@ -60,7 +60,7 @@ Multiple options are available to run the Findex server, including using Docker,
 === "RHEL 9"
 
     An other option include running the server binary directly installing the
-    Debian package [available here](https://package.cosmian.com/findex-server/0.4.14/rhel9/).
+    Debian package [available here](https://package.cosmian.com/findex-server/0.4.14/rockylinux9/).
 
     First, run the Redis server independently:
 
@@ -72,7 +72,7 @@ Multiple options are available to run the Findex server, including using Docker,
 
     ```console title="On local machine"
     sudo dnf update && dnf install -y wget
-    wget https://package.cosmian.com/findex-server/0.4.14/rhel9/cosmian_findex_server-0.4.14-1.x86_64.rpm
+    wget https://package.cosmian.com/findex-server/0.4.14/rockylinux9/cosmian_findex_server-0.4.14-1.x86_64.rpm
     sudo dnf install ./cosmian_findex_server-0.4.14-1.x86_64.rpm
     cosmian_findex_server --version
     ```
