@@ -68,7 +68,7 @@ pub(crate) async fn manage_jwt(
             |_| {
                 req.headers()
                     .get(header::AUTHORIZATION)
-                    .and_then(|h| h.to_str().ok().map(std::string::ToString::to_string))
+                    .and_then(|h| h.to_str().ok().map(str::to_owned))
             },
             |identity| identity.id().ok(),
         )

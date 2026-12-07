@@ -78,6 +78,13 @@ ignore = [
   { id = "RUSTSEC-2026-0173", reason = "proc-macro-error2 is unmaintained; no safe upgrade available, used transitively via mysql-common-derive" },
   { id = "RUSTSEC-2026-0194", reason = "quick-xml quadratic DoS; upgrade blocked by cosmian_kmip dependency constraints" },
   { id = "RUSTSEC-2026-0195", reason = "quick-xml unbounded namespace allocation DoS; upgrade blocked by cosmian_kmip dependency constraints" },
+  { id = "RUSTSEC-2026-0258", reason = "h2 unbounded empty DATA frames, low severity, patched in 0.4.16: fixed for the hyper/reqwest instance (h2 0.4.16), but actix-http 3.x still pins h2 ^0.3 with no patched 0.3.x release available; revisit once actix-web migrates to h2 0.4.x" },
+  { id = "RUSTSEC-2026-0443", reason = "actix-files Windows short-name disclosure; transitive via cosmian_kms_server 5.16.1 (pinned tag), not used to serve files by findex-server" },
+  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; no safe upgrade available, used transitively" },
+  { id = "RUSTSEC-2026-0594", reason = "cookie 0.16 private-cookie nonce reuse on fork; pinned by actix-web 4 (actix-session/actix-identity), no compatible upgrade" },
+  { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 timing issues; transitive via cosmian_kmip/RustCrypto 0.5-era crates, upgrade blocked by the pinned KMS 5.16.1 tag" },
+  { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek AVX-512 backend bug; transitive via cosmian_kmip, upgrade blocked by the pinned KMS 5.16.1 tag" },
+  { id = "RUSTSEC-2026-0459", reason = "bundled SQLite CVE in libsqlite3-sys 0.35 (rusqlite 0.37); fix needs rusqlite/tokio-rusqlite major bumps, deferred to a feature release" },
 ]
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
 # If this is false, then it uses a built-in git library.

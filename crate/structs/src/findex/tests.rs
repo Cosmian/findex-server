@@ -26,7 +26,7 @@ mod findex_tests {
         let serialized = addresses.serialize().expect("Serialization failed");
         let deserialized = Addresses::deserialize(&serialized).expect("Deserialization failed");
 
-        assert_eq!(addresses, deserialized, "Addresses do not match",);
+        assert_eq!(addresses, deserialized, "Addresses do not match");
     }
 
     #[test]
@@ -43,7 +43,7 @@ mod findex_tests {
         let serialized = optional_words.serialize().expect("Serialization failed");
         let deserialized = OptionalWords::deserialize(&serialized).expect("Deserialization failed");
 
-        assert_eq!(optional_words, deserialized, "Optional words do not match",);
+        assert_eq!(optional_words, deserialized, "Optional words do not match");
     }
 
     #[test]

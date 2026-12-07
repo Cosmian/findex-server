@@ -2,12 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.4.15] - 2026-08-06
+## [0.4.15] - 2026-12-07
 
 ### 🚀 Features
 
 - Rebrand UI and documentation from Cosmian to Eviden (#129)
 - Migrate mkdocs to mdbook (#130)
+
+### 🐛 Bug Fixes
+
+- Docs: fix broken link to REST client implementation
+- Docs: point RPM links to the rockylinux9 package directory (#133)
+
+### ⚙️ Miscellaneous Tasks
+
+- CI: drop the `toolchain` input removed from the reusable workflows (toolchain now read from `rust-toolchain.toml`)
+- Bump Rust toolchain from 1.91.0 to 1.95.0 (required by cargo-deny and kmip-derive 5.30)
+- Update h2 to 0.4.16 and ignore RUSTSEC-2026-0258 (h2 0.3 via actix-http)
+- Docker: drop unused wget install that broke the image build
+- Refresh Cargo.lock (security advisories); pin `kmip-derive =5.16.2` so `cargo publish` verification compiles; cargo-deny ignores for unfixable transitive advisories
+- Fix clippy 1.95 lints
 
 ## [0.4.14] - 2026-02-16
 

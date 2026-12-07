@@ -1,6 +1,6 @@
 [package]
 name = "cosmian_findex_client"
-version = "0.4.14"
+version = "0.4.15"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -19,10 +19,11 @@ non-fips = ["cosmian_kms_cli/non-fips", "test_kms_server/non-fips"]
 [dependencies]
 base64 = { workspace = true }
 cosmian_findex = { workspace = true }
-cosmian_findex_structs = { path = "../structs", version = "0.4.14" }
+cosmian_findex_structs = { path = "../structs", version = "0.4.15" }
 cosmian_http_client = "0.7"
 # Pin transitive KMS deps to =5.16.1 (their crates.io ^5.16.1 ranges float to 5.22.0 which has breaking changes)
 cosmian_kmip = { workspace = true }
+kmip-derive = { workspace = true }
 cosmian_kms_access = { workspace = true }
 cosmian_kms_cli = { workspace = true }
 cosmian_kms_client = { workspace = true }
@@ -37,7 +38,7 @@ tracing = { workspace = true }
 uuid = { workspace = true }
 
 [package.metadata.cargo-machete]
-ignored = ["cosmian_kmip", "cosmian_kms_access", "cosmian_kms_client", "cosmian_kms_client_utils", "cosmian_kms_crypto"]
+ignored = ["cosmian_kmip", "kmip-derive", "cosmian_kms_access", "cosmian_kms_client", "cosmian_kms_client_utils", "cosmian_kms_crypto"]
 
 [dev-dependencies]
 cosmian_findex = { workspace = true, features = ["test-utils"] }
