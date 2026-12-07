@@ -61,6 +61,8 @@ cosmian_kms_server = { git = "https://github.com/Cosmian/kms", tag = "5.16.1", v
 cosmian_kms_server_database = { git = "https://github.com/Cosmian/kms", tag = "5.16.1", version = "~5.16.1" }
 test_kms_server = { git = "https://github.com/Cosmian/kms", tag = "5.16.1", version = "~5.16.1" }
 cosmian_logger = "0.3"
+# Pinned so the crates.io-resolved cosmian_kmip 5.16.2 does not pull kmip-derive 5.30 (breaks `cargo publish` verification)
+kmip-derive = "=5.16.2"
 der = { version = "0.7", default-features = false }
 hex = "0.4"
 leb128 = "0.2"

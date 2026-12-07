@@ -20,6 +20,8 @@ All notable changes to this project will be documented in this file.
 - Bump Rust toolchain from 1.91.0 to 1.95.0 (required by cargo-deny and kmip-derive 5.30)
 - Update h2 to 0.4.16 and ignore RUSTSEC-2026-0258 (h2 0.3 via actix-http)
 - Docker: drop unused wget install that broke the image build
+- Refresh Cargo.lock (security advisories); pin `kmip-derive =5.16.2` so `cargo publish` verification compiles; cargo-deny ignores for unfixable transitive advisories
+- Fix clippy 1.95 lints
 
 ## [0.4.14] - 2026-02-16
 

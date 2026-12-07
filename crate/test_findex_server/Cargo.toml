@@ -24,6 +24,7 @@ cosmian_findex_server = { path = "../server", features = [
 ], version = "0.4.15" }
 # Pin transitive KMS deps to ~5.16.1 (their crates.io ^5.16.1 ranges float to 5.22.0 which has breaking changes)
 cosmian_kmip = { workspace = true }
+kmip-derive = { workspace = true }
 cosmian_kms_access = { workspace = true }
 cosmian_kms_client = { workspace = true }
 cosmian_kms_client_utils = { workspace = true }
@@ -33,4 +34,4 @@ tokio = { workspace = true, features = ["rt-multi-thread"] }
 tracing = { workspace = true }
 
 [package.metadata.cargo-machete]
-ignored = ["cosmian_kmip", "cosmian_kms_access", "cosmian_kms_client", "cosmian_kms_client_utils", "cosmian_kms_crypto"]
+ignored = ["cosmian_kmip", "kmip-derive", "cosmian_kms_access", "cosmian_kms_client", "cosmian_kms_client_utils", "cosmian_kms_crypto"]

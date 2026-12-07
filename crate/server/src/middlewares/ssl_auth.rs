@@ -175,10 +175,10 @@ where
 pub(crate) fn extract_common_name(cert: &X509) -> FResult<String> {
     match cert.subject_name().entries_by_nid(Nid::COMMONNAME).next() {
         None => server_bail!("Client certificate has no common name"),
-        Some(cn) => match cn.data().as_utf8() {
+        Some(cn) => match cn.data().to_string() {
             Ok(cn) => {
                 trace!("Client certificate common name: {}", cn);
-                Ok(cn.to_string())
+                Ok(cn)
             }
             Err(e) => server_bail!("Client certificate common name is not UTF-8: {}", e),
         },
