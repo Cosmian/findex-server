@@ -176,6 +176,9 @@ pub(crate) fn extract_common_name(cert: &X509) -> FResult<String> {
     match cert.subject_name().entries_by_nid(Nid::COMMONNAME).next() {
         None => server_bail!("Client certificate has no common name"),
         Some(cn) => match cn.data().to_string() {
+            Ok(cn) if cn.contains('\0') => {
+                server_bail!("Client certificate common name contains a NUL byte")
+            }
             Ok(cn) => {
                 trace!("Client certificate common name: {}", cn);
                 Ok(cn)
