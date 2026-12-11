@@ -1,0 +1,41 @@
+---
+name: Prepare a release
+
+# RELEASE_TOKEN must trigger workflows and be allowed to update protected refs.
+# If validation fails, inspect and remove the release branch before retrying.
+on:
+  workflow_dispatch:
+    inputs:
+      old-version:
+        description: Current workspace version
+        required: true
+        type: string
+      version:
+        description: Release version
+        required: true
+        type: string
+
+jobs:
+  release:
+    permissions:
+      contents: read
+      actions: read
+    uses: Cosmian/reusable_workflows/.github/workflows/release.yml@dcb2798eefaecb9efff605ce39bb02fe76b4b326
+    with:
+      old-version: ${{ inputs.old-version }}
+      version: ${{ inputs.version }}
+      already-prepared: ${{ inputs.old-version == inputs.version }}
+      validation-workflow: main.yml
+      allowed-paths: |
+        Cargo.toml
+        Cargo.lock
+        CHANGELOG.md
+        Dockerfile
+        crate/cli/Cargo.toml
+        crate/findex_client/Cargo.toml
+        crate/server/Cargo.toml
+        crate/structs/Cargo.toml
+        crate/test_findex_server/Cargo.toml
+        documentation/docs/quick_start.md
+    secrets:
+      token: ${{ secrets.RELEASE_TOKEN }}
