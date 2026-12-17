@@ -40,11 +40,12 @@ class ReleaseTest(unittest.TestCase):
         major, minor, patch = self.old.split('.')
         self.new = f'{major}.{minor}.{int(patch) + 1}'
 
-    def run_version(self, action, old=None):
+    def run_version(self, action, old=None, new=None):
         return subprocess.run(
             [sys.executable, str(SCRIPT), action],
             cwd=self.root,
-            env=os.environ | {'OLD_VERSION': old or self.old, 'NEW_VERSION': self.new},
+            env=os.environ
+            | {'OLD_VERSION': old or self.old, 'NEW_VERSION': new or self.new},
             text=True,
             capture_output=True,
         )
@@ -85,6 +86,35 @@ class ReleaseTest(unittest.TestCase):
         text = path.read_text().replace(f'_{self.new}-1', f'_{self.old}-1', 1)
         path.write_text(text)
         self.assertNotEqual(self.run_version('verify').returncode, 0)
+
+    def test_already_prepared_release_verifies_without_prepare(self):
+        result = self.run_version('verify', new=self.old)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_rejects_changelog_entry_above_title(self):
+        self.assertEqual(self.run_version('prepare').returncode, 0)
+        self.finish_metadata()
+        path = self.root / 'CHANGELOG.md'
+        text = path.read_text()
+        title, entries = text.split('\n## [', 1)
+        path.write_text(f'## [{entries}\n{title}\n')
+        result = self.run_version('verify')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('# Changelog', result.stderr)
+
+    def test_prepare_script_is_a_no_op_when_already_prepared(self):
+        result = subprocess.run(
+            ['bash', str(SCRIPT.with_name('prepare.sh'))],
+            cwd=self.root,
+            env=os.environ | {'OLD_VERSION': self.old, 'NEW_VERSION': self.old},
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for name in FILES:
+            self.assertEqual(
+                (self.root / name).read_bytes(), (ROOT / name).read_bytes(), name
+            )
 
 
 if __name__ == '__main__':

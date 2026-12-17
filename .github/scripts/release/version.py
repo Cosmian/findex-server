@@ -118,7 +118,10 @@ def verify(version):
     ]
     if not versions or any(item != version for item in versions):
         sys.exit('Findex download versions do not match.')
-    heading = re.search(r'(?m)^## \[([^\]]+)\]', Path('CHANGELOG.md').read_text())
+    changelog = Path('CHANGELOG.md').read_text()
+    if not changelog.startswith('# Changelog\n'):
+        sys.exit('CHANGELOG.md must start with the "# Changelog" title.')
+    heading = re.search(r'(?m)^## \[([^\]]+)\]', changelog)
     if not heading or heading.group(1) != version:
         sys.exit('The latest changelog entry does not match the release version.')
 
