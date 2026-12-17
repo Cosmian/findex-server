@@ -1,0 +1,47 @@
+---
+name: Release (Git-flow)
+
+# Prepares release/<version>, validates it with main.yml, merges it into main, tags it and
+# merges it back into develop. The tag then triggers the release pipeline (main_release.yml).
+# PAT_TOKEN (Cosmian organization secret) must trigger workflows and be allowed to update
+# protected refs (main, develop).
+# If validation fails, fix the cause and rerun with the same inputs: the existing release
+# branch is resumed (a fix commit can be pushed to it) and its new tip is validated.
+on:
+  workflow_dispatch:
+    inputs:
+      old-version:
+        description: Current workspace version
+        required: true
+        type: string
+      version:
+        description: Release version
+        required: true
+        type: string
+
+jobs:
+  release:
+    permissions:
+      contents: read
+      actions: read
+    # Pinned to the head of Cosmian/reusable_workflows#65; re-pin to a commit of the default
+    # branch once that PR is merged.
+    uses: Cosmian/reusable_workflows/.github/workflows/release.yml@24022c036455ea6ef602cf537b3ca72ffb7eba9e
+    with:
+      old-version: ${{ inputs.old-version }}
+      version: ${{ inputs.version }}
+      already-prepared: ${{ inputs.old-version == inputs.version }}
+      validation-workflow: main.yml
+      allowed-paths: |
+        Cargo.toml
+        Cargo.lock
+        CHANGELOG.md
+        Dockerfile
+        crate/cli/Cargo.toml
+        crate/findex_client/Cargo.toml
+        crate/server/Cargo.toml
+        crate/structs/Cargo.toml
+        crate/test_findex_server/Cargo.toml
+        documentation/docs/quick_start.md
+    secrets:
+      token: ${{ secrets.PAT_TOKEN }}

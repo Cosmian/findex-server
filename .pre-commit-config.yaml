@@ -114,6 +114,15 @@ repos:
       - id: sort-simple-yaml
       - id: trailing-whitespace
 
+  - repo: local
+    hooks:
+      - id: release-scripts-tests
+        name: release scripts tests
+        entry: python3 -m unittest tests/release_test.py
+        language: system
+        pass_filenames: false
+        files: ^(\.github/scripts/release/|tests/release_test\.py$|cliff\.toml$|Cargo\.(toml|lock)$|CHANGELOG\.md$|Dockerfile$|crate/.*/Cargo\.toml$|documentation/docs/quick_start\.md$)
+
   - repo: https://github.com/psf/black
     rev: 25.1.0
     hooks:
