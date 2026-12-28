@@ -24,9 +24,8 @@ jobs:
     permissions:
       contents: read
       actions: read
-    # Pinned to the head of Cosmian/reusable_workflows#65; re-pin to a commit of the default
-    # branch once that PR is merged.
-    uses: Cosmian/reusable_workflows/.github/workflows/release.yml@24022c036455ea6ef602cf537b3ca72ffb7eba9e
+    # Pinned to the merge commit of Cosmian/reusable_workflows#65 on develop.
+    uses: Cosmian/reusable_workflows/.github/workflows/release.yml@2b366440fdc7363575b958ad9367763787926a17
     with:
       old-version: ${{ inputs.old-version }}
       version: ${{ inputs.version }}
