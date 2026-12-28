@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.16] - 2026-12-28
+
+### ⚙️ Miscellaneous Tasks
+
+- Automate git-flow releases (#135)
+
 ## [0.4.15] - 2026-12-07
 
 ### 🚀 Features
