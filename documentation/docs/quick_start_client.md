@@ -12,10 +12,10 @@ As prerequisites, you need to have:
 
 Depending on the authentication of these 2 servers, the configuration will have to be adapted. Refer to the [configuration documentation](../key_management_system/kms_clients/configuration.md) for more information.
 
-As a summary, below are described the steps:
-
-- to encrypt and store a dataset while indexing it.
-- to search a keyword and decrypt the corresponding result.
+```mermaid
+flowchart LR
+  A["1. Create the KEK<br/>cosmian kms sym keys create"] --> B["2. Create the seed key<br/>cosmian kms sym keys create"] --> C["3. Create the index<br/>cosmian findex-server permissions create"] --> D["4. Encrypt and index<br/>encrypt-and-index"] --> E["5. Search and decrypt<br/>search-and-decrypt"]
+```
 
 ## Encrypt and store a dataset while indexing it
 

@@ -112,7 +112,6 @@ In that case, the Findex server uses PKCS12 certificates to authenticate the use
 
 !!! warning
     The Findex server must be run with the following arguments:
-    For example with Google OAuth2:
     ```sh
     docker run -p 6668:6668 --name findex-server ghcr.io/cosmian/findex-server:latest \
                --https-p12-file=server/certificate.p12 \

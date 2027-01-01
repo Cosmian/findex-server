@@ -11,7 +11,7 @@ User requires a Key Management System to encrypt the Data Encryption Key (DEK).
 ## How to securely index new data?
 
 !!! info
-    The user is already authenticated and has the `write` permission to a given index.
+    The user is already authenticated and has the `writer` role on a given index.
 
 An example of KEM-DEM encryption scheme is the crypto-system RFC-5649 + AES-256-GCM.
 
@@ -49,7 +49,7 @@ sequenceDiagram
 ## How to securely search indexed data?
 
 !!! info
-    The user is already authenticated and has the `write` permission to a given index.
+    The user is already authenticated and has the `reader` role on a given index.
 
 ```mermaid
 sequenceDiagram
