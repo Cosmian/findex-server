@@ -7,56 +7,58 @@ By default, the server expects to find:
 - or an environment variable `COSMIAN_FINDEX_SERVER_CONF` that contains the path to the configuration file.
 - otherwise, the server will parse the arguments passed in command line.
 
-## Example without authentication
+## Examples
 
-```toml
-default_username = "admin"
-force_default_username = false
+=== "No authentication"
 
-[db]
-database_type = "Redis"
-database_url = "redis://localhost:6379"
-clear_database = false
+    ```toml
+    default_username = "admin"
+    force_default_username = false
 
-[http]
-port = 6668
-hostname = "0.0.0.0"
-```
+    [db]
+    database_type = "Redis"
+    database_url = "redis://localhost:6379"
+    clear_database = false
 
-## Example with X509 authentication
+    [http]
+    port = 6668
+    hostname = "0.0.0.0"
+    ```
 
-```toml
-default_username = "admin"
-force_default_username = false
+=== "X509"
 
-[db]
-database_type = "Redis"
-database_url = "redis://localhost:6379"
-clear_database = true
+    ```toml
+    default_username = "admin"
+    force_default_username = false
 
-[http]
-port = 6660
-hostname = "0.0.0.0"
-https_p12_file = "/etc/cosmian/certificates/server/findex.server.acme.com.p12"
-https_p12_password = "password"
-authority_cert_file = "/etc/cosmian/certificates/server/ca.crt"
-```
+    [db]
+    database_type = "Redis"
+    database_url = "redis://localhost:6379"
+    clear_database = true
 
-## Example with OpenID authentication
+    [http]
+    port = 6660
+    hostname = "0.0.0.0"
+    https_p12_file = "/etc/cosmian/certificates/server/findex.server.acme.com.p12"
+    https_p12_password = "password"
+    authority_cert_file = "/etc/cosmian/certificates/server/ca.crt"
+    ```
 
-```toml
-default_username = "admin"
-force_default_username = false
+=== "OpenID"
 
-[db]
-database_type = "Redis"
-database_url = "redis://localhost:6379"
-clear_database = false
+    ```toml
+    default_username = "admin"
+    force_default_username = false
 
-[http]
-port = 6668
-hostname = "0.0.0.0"
+    [db]
+    database_type = "Redis"
+    database_url = "redis://localhost:6379"
+    clear_database = false
 
-[auth]
-jwt_issuer_uri = "eyJhbGciOiJSUzI1NiIsInR5cCI...ydoDOsmYhWTEgf5w"
-```
+    [http]
+    port = 6668
+    hostname = "0.0.0.0"
+
+    [auth]
+    jwt_issuer_uri = "eyJhbGciOiJSUzI1NiIsInR5cCI...ydoDOsmYhWTEgf5w"
+    ```

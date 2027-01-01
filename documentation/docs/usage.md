@@ -1,4 +1,6 @@
-# Usage
+# Server command-line options
+
+Every option can also be set in the [configuration file](./configuration.md) or through the `FINDEX_SERVER_*` environment variable shown next to it.
 
 ```sh
 Eviden Findex server
